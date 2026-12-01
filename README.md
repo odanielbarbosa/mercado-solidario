@@ -20,13 +20,18 @@ No painel DNS do domínio `tymbre.ai`, crie um registro tipo **A**:
 - **Nome:** `mercado`
 - **Valor:** IP da sua VPS da Hostinger
 
-### 2. Suba o container na porta `3001`
+### 2. Deploy Automático via GitHub Actions (CI/CD)
 
-```bash
-git clone https://github.com/odanielbarbosa/mercado-solidario.git
-cd mercado-solidario
-docker compose up -d --build
-```
+A pipeline em `.github/workflows/deploy.yml` faz o build da imagem Docker no próprio GitHub (sem consumir RAM da sua VPS!), envia para o GHCR e atualiza o container automaticamente em `/opt/mercado-solidario` a cada push na branch `main`.
+
+Basta cadastrar estes **Secrets** em `Settings → Secrets and variables → Actions` no repositório:
+
+- `VPS_HOST`: IP da sua VPS na Hostinger
+- `VPS_USER`: usuário SSH (ex.: `root`)
+- `VPS_SSH_KEY`: chave privada SSH com acesso à VPS
+- `VPS_PORT` *(opcional)*: porta SSH (padrão `22`)
+
+*(Se preferir subir manualmente uma vez sem CI/CD: `git clone https://github.com/odanielbarbosa/mercado-solidario.git && cd mercado-solidario && docker compose up -d --build`)*
 
 ### 3. Configure o Nginx para o subdomínio
 
