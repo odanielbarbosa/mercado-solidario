@@ -1,0 +1,14 @@
+services:
+  mercado-solidario:
+    build: .
+    container_name: mercado-solidario
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - DATA_DIR=/app/data
+      - SESSION_SECRET=${SESSION_SECRET:-troque-esta-chave-na-vps-hostinger}
+    volumes:
+      - ./data:/app/data
