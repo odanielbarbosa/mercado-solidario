@@ -76,5 +76,9 @@ jobs:
             echo "${GHCR_TOKEN}" | docker login ghcr.io -u "${GHCR_USER}" --password-stdin
             docker compose pull
             docker compose up -d --remove-orphans
+            CADDY_NET=$(docker inspect -f '{{range $k,$v := .NetworkSettings.Networks}}{{$k}} {{end}}' modul-caddy 2>/dev/null | awk '{print $1}')
+            if [ -n "${CADDY_NET}" ]; then
+              docker network connect "${CADDY_NET}" mercado-solidario 2>/dev/null || true
+            fi
             docker logout ghcr.io || true
             docker image prune -f
